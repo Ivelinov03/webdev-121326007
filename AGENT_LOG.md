@@ -12,3 +12,31 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Changed by hand:
 
 -->
+
+## 2026-10-14 · MCP server implementation with Codex
+- Goal: Build a JavaScript MCP server without an SDK or framework.
+- Delegated: Asked Codex for explanations, code snippets and review; the assistance included protocol handlers and tool logic.
+- Checkpoints: Checked stderr/stdout separation, initialization, tool listing and both tools; reached 9/12 self-checks.
+- Went wrong: Looking up lecture 99 crashed the server because the missing result was not checked.
+- Changed by hand: Entered the supplied code into server.js and ran the commands in Codespaces.
+
+## 2026-10-27 · Error handling and verification with Codex
+- Goal: Complete error handling and verify the server.
+- Delegated: Asked Codex to explain failures, provide corrections and guide testing and documentation.
+- Checkpoints: Reached 10/12, then 12/12 checks; recorded a manual session; passed 12/12 again through npm run --silent mcp.
+- Went wrong: Suggested line numbers did not match the editor; used nl -ba to establish the actual line numbers.
+- Changed by hand: Applied error-handling changes, added the session transcript, created package.json and configured the mcp script.
+
+## 2026-10-27 · Gemini baseline experiment
+- Goal: Check whether an agent selects find_lecture without being told its name.
+- Delegated: Asked "What does lecture 7 cover?" with the detailed tool description.
+- Checkpoints: Gemini called find_lecture with number 7 and returned the correct lecture; saved session statistics.
+- Went wrong: Google sign-in returned to API-key setup, so used an API key. The initial Auto request stalled and was cancelled; switching to gemini-3.5-flash-lite worked.
+- Changed by hand: Selected the authentication method and model; no server code was changed during this session.
+
+## 2026-10-27 · Gemini description experiment
+- Goal: Compare tool selection after making the description less specific.
+- Delegated: Asked the same question in a new session using gemini-3.5-flash-lite.
+- Checkpoints: Gemini again called find_lecture with number 7 and returned the correct result; saved session statistics.
+- Went wrong: No failure occurred; the less specific description did not change tool selection in this comparison.
+- Changed by hand: Replaced the find_lecture description with "Get information about the course." before starting the session.
