@@ -1,47 +1,47 @@
-# Defence notes
+# Подготовка за защита — Lab Booking
 
-<!-- Exercise 5 writes this, before the defence, while the project is fresh.
-     These are your own answers, in your own words. The question bank is on the course
-     site under Resources → The defence. The committee will not ask whether an agent
-     wrote the code; everyone in the room knows it did, and the course required it.
-     It will ask whether the system is yours. -->
+Това са помощни бележки, изготвени с Codex. Прочети ги и упражни демонстрацията; не представяй непроверен deployment или симулиран provider тест като реален резултат.
 
-## What it does
+## Какво прави
 
-<!-- Two sentences, then the demo. Who uses it, and for what. -->
+Студент резервира работно място в лаборатория за един час. Служител добавя лаборатории и работни места и вижда всички резервации. Всички часове се интерпретират в Europe/Sofia.
 
-## The three files I will open
+Демонстрация: вход като студент → лаборатория → работно място → бъдеща дата → свободен час → My bookings → отмяна. После вход като служител → Management → нова лаборатория и работно място. Накрая покажи теста за две едновременни заявки и защо едната получава 409.
 
-<!-- Pick them now, not on the day. One should show a rule being enforced,
-     one should show a boundary between layers, one is yours to choose. -->
+## Трите файла за отваряне
 
-1. ``, because
-2. ``, because
-3. ``, because
+1. `services/bookingService.js`: проверява самоличност, роля, дата, бъдещ час и собственост. Един и същ код се извиква от HTTP и MCP.
+2. `data/bookingData.js`: параметризирани SQL заявки и транзакция с SELECT FOR UPDATE при отмяна. Транзакцията държи проверката и изтриването заедно.
+3. `tests/project.test.mjs`: изпраща две едновременни HTTP заявки за един слот и проверява точно един успех и един конфликт, както и реалните редове в PostgreSQL.
 
-## Decisions I can defend
+## Решения, които трябва да можеш да обясниш
 
-<!-- One paragraph each: what I chose, what I rejected, and what would change my mind.
-     "The agent chose it" is not an answer. -->
+Стек: Express обслужва HTTP, PostgreSQL пази постоянните данни, обикновен JavaScript управлява страницата. Няма SPA framework или ORM; това прави пътя на една заявка по-лесен за проследяване.
 
-- Stack:
-- Where the rules live:
-- Authentication and authorization:
-- The model, and why that one:
-- What the MCP server exposes, and what it deliberately does not:
-- The database shape:
+Правила: маршрутът чете параметрите и задава HTTP статуса, услугата решава дали действието е позволено, data слой изпълнява SQL. При конкурентно резервиране проверка само с SELECT не е достатъчна: две заявки могат едновременно да видят свободен слот. UNIQUE(workstation_id,slot_date,hour) е последната защита и SQLSTATE 23505 се превръща в HTTP 409.
 
-## How I know it works
+Удостоверяване: паролата не се пази в чист вид; scrypt използва отделна случайна сол. Браузърът пази подписан идентификатор на сесията в HttpOnly cookie, а данните са в PostgreSQL. При вход session ID се сменя; при изход сесията се унищожава. CSRF token защитава променящите данни заявки от чужд сайт.
 
-<!-- Evidence, not claims. Which tests prove which acceptance criteria, what the
-     coverage numbers are and what they do not tell you, what you checked by hand. -->
+Упълномощаване: успешният вход не разрешава всичко. Ролята и собственикът се проверяват в услугата. Студент не може да създава лаборатории или да отменя чужда резервация.
 
-## What is wrong with it
+Google: state свързва отговора със започнатата сесия, PKCE свързва кода със server-side verifier, ID token се проверява по подпис, issuer, audience, срок и nonce. Имейлът трябва да е verified. Съвпадащ имейл сам по себе си не свързва локален акаунт — потребителят първо влиза локално и изрично избира Link Google account.
 
-<!-- List your gaps before the committee does. Ranked by risk, from READINESS.md. -->
+Модел: Gemini получава описанието на задачата и ID/име/оборудване на лабораториите. Не получава пароли, потребителски профил или история на резервации. Изходът е недоверен: ID се проверява срещу базата, а на екрана се показват записаните данни. Няма автоматично резервиране. Реален модел и цена още не са потвърдени без ключ.
 
-## The thing in this repository I did not write and cannot explain
+MCP: JSON-RPC върху stdin/stdout предоставя два инструмента за лекции и четири за резервации. MCP_TOKEN се хешира и свързва с валидна студентска сесия. Той изтича след час или при изход. Аргумент userId от агент не предоставя права.
 
-<!-- Answer this one honestly, in writing, before the defence. Everybody has one.
-     Finding it now means you either learn it or say so plainly on the day, and both
-     of those go better than being shown it by somebody else. -->
+База: users → bookings ← workstations → labs. session пази уеб сесиите; mcp_tokens сочи към session; migrations записва приложените SQL файлове. FK и UNIQUE ограниченията защитават целостта независимо от интерфейса.
+
+## Как е проверено
+
+30 теста минават, включително истински PostgreSQL, HTTP, MCP child process и Chrome. Измерени са 100% редове/разклонения/функции в услугите и над 80% общо. В `docs/evidence/verification.txt` е действителният отчет. Покритието показва изпълнен код, но не доказва, че всички възможни грешки са открити.
+
+Google/Gemini provider тестовете са симулирани. Това проверява собствената логика, но не доказва правилни Google Cloud настройки, достъпен модел, квота или публичен redirect URI.
+
+## Ограничения
+
+Виж `READINESS.md`: публичният HTTPS адрес, реалните provider проверки, Docker build/CI и партньорското ревю не са потвърдени. Няма password reset и distributed rate limiting. Синхронният scrypt може да забави event loop при голям брой входове.
+
+## Какво остава лично да упражниш
+
+Не мога да знам коя част вече разбираш. Преди защитата проследи една резервация през трите слоя, обясни разликата между 401/403/409, покажи UNIQUE ограничението и кажи честно кои provider проверки са симулирани. Не твърди, че си провел партньорско ревю или live deployment, ако не си.

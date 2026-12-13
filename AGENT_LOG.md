@@ -40,3 +40,11 @@ One entry per agent session, newest at the bottom. Be honest: what went wrong is
 - Checkpoints: Gemini again called find_lecture with number 7 and returned the correct result; saved session statistics.
 - Went wrong: No failure occurred; the less specific description did not change tool selection in this comparison.
 - Changed by hand: Replaced the find_lecture description with "Get information about the course." before starting the session.
+## 2026-12-13 · Direct recovery and completion with Codex
+- Goal: Repair the transferred project and complete as much of the specified application as possible before the deadline.
+- Delegated: User authorized direct implementation, dependency/authentication/MCP work, tests and packaging without per-file questions. No subagents were used.
+- Changes: Fixed environment/import ordering and PostgreSQL test sessions; implemented booking/staff services, Google linking and JWT validation, Gemini fallback, authenticated MCP tokens/tools, responsive UI, Docker setup and CI database/browser preparation.
+- Evidence: 30 tests passed in the full coverage run, 100% service coverage, 87.97% overall lines and 86.22% branches. Chrome tests cover three widths, keyboard flow and four states. Original MCP check 12/12; Exercise 2 structure 32/32.
+- Went wrong: Initial test fixture accumulated staff-created labs between runs; isolated-test reset fixed repeatability. Browser keyboard date entry needed native segment navigation. Existing ESM import order had caused the original cookie/CSRF failures. None of the development database data was deleted to fix tests.
+- Limits: Real provider keys and a public deployment were absent. Docker/CI execution and peer review remain unverified. No successful live model call, peer review or Git history has been fabricated.
+- Human changes: No additional manual code edits were requested during this direct implementation.

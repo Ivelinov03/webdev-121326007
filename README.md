@@ -1,71 +1,88 @@
-# Web Development course · your workspace
+# Lab Booking
 
-This repository is your workspace for the whole course: Exercise 1 in `mcp-server/`, and your project (Exercises 2–5) in the rest of it. Everything runs in your browser through GitHub Codespaces, so nothing needs to be installed on your laptop.
+Работещо приложение за резервиране на университетски лабораторни работни места. Node.js 22.9+, Express, PostgreSQL, обикновени HTML/CSS/JavaScript.
 
-By the end you hand in one working application: a backend and a frontend over a real database, sign-in with a password **and** with a provider, a feature that uses a model, your own MCP server over the same data, a UI that holds up on a phone and a keyboard, and tests that trace to the criteria in your spec. The full target is on the course site under **Resources → The course project**, and the questions you will be asked about it are under **Resources → The defence**. Read both before you start Exercise 2.
+## Най-бързо стартиране в Codespaces
 
-## Start
-
-1. On the course template page, click **Use this template → Create a new repository**. Make it **public** and name it `webdev-<your faculty number>`.
-2. Your repository is public, so the lecturer and your Exercise 5 review partner can read it without an invitation. That also means **no keys, passwords or client secrets ever go into it**: put them in **Settings → Secrets and variables → Codespaces** instead, where the workspace picks them up as environment variables.
-3. Click **Code → Codespaces → Create codespace on main**. The first start takes a few minutes while the tools are installed.
-4. When the terminal shows `Workspace ready`, type `gemini` and follow the sign-in steps on the course setup page.
-5. Fill in `AGENTS.md` as you go, and add one entry to `AGENT_LOG.md` and `USAGE.md` after every agent session.
-
-The course setup page explains accounts, sign-in, free limits and what to do if something goes wrong.
-
-## What is already here
-
-| Path | What it is for |
-|---|---|
-| `.devcontainer/` | The workspace definition: Node 22, Python 3.12, SQLite, Docker, GitHub CLI, Gemini CLI |
-| `.gemini/settings.json` | Tells Gemini CLI to read `AGENTS.md`, and where it finds your MCP servers (Exercise 1) |
-| `.vscode/mcp.json` | The same for Copilot, if you use it (the key is `servers`) |
-| `.github/workflows/ci.yml` | Runs your tests, the coverage gate, the MCP conformance check and the spec check on every push |
-| `AGENTS.md` | Instructions your agent reads every session |
-| `SPEC.md` | Your project specification (Exercise 2) |
-| `AGENT_LOG.md`, `USAGE.md` | The logs you keep from Exercise 1 on |
-| `mcp-server/` | Exercise 1, with `lectures.json`, `messages.jsonl` and the self-check `check.mjs` |
-| `checks/` | One self-check per exercise: `node checks/ex2.mjs`, `ex3`, `ex4`, `ex5`, plus `project.mjs` before the defence |
-| `docs/UI.md` | The UI checklist your project is graded against (Exercise 4) |
-| `DEFENSE.md` | Your notes for the defence (Exercise 5) |
-| `.env.example` | Every environment variable your app needs, with placeholder values |
-| `course.json` | How to start your MCP server, and where your deployment answers |
-
-## Fill in `course.json` first
-
-Two facts about your copy that nobody can work out by reading the code:
-
-```json
-{
-  "mcp": "npm run mcp",
-  "liveUrl": "https://webdev-121220001.onrender.com"
-}
-```
-
-`mcp` is the command that starts your MCP server, which the Exercise 1 check runs, so
-add an `mcp` script to `package.json` and leave the default alone. `liveUrl` is filled
-in at Exercise 4. The self-checks read both.
-
-## Check yourself before you hand in
-
-Each exercise ships a self-check you run from the repository root:
+Качи получения `lab-booking-ready.tar.gz` в основната папка на проекта и изпълни:
 
 ```bash
-node mcp-server/check.mjs -- node mcp-server/server.js   # exercise 1
-node checks/ex2.mjs                                       # exercise 2
-node checks/ex3.mjs                                       # exercise 3
-node checks/ex4.mjs https://your-app.onrender.com         # exercise 4, URL optional
-node checks/ex5.mjs                                       # exercise 5
-node checks/project.mjs                                   # the night before the defence
+tar -xzf lab-booking-ready.tar.gz
+npm ci
+npm run setup
 ```
 
-They check **structure**, not quality: they catch a missing section, an unwritten acceptance criterion or a fix committed without its test. Every check must pass before you hand in: an exercise that fails one comes back to you as incomplete. Passing them all is the minimum, not the point. What the work is worth is decided by the evidence you wrote down and by the defence at the end of the course, where you explain your own code.
+Скриптът създава отделна PostgreSQL база чрез Docker Compose, генерира случайни локални пароли, прилага миграциите, добавя примерните данни и стартира приложението. Не изтрива стария контейнер `postgres-lab-booking` или неговите данни. Използва порт 5433 за новата база и порт 3000 за приложението. При вече съществуващ `.env` го запазва.
 
-## Showing your work
+Отвори **Ports → 3000 → Open in Browser**. Порт 5432/5433 е база данни, не уеб страница.
 
-When an exercise is done, commit and push, so your work is on GitHub and CI has run on it. Then ask the assistant to check your work in the room. They go through the exercise page's **What the assistant checks** list with you, at your codespace, and either accept the exercise or tell you exactly what is still missing.
+За вход отвори локалния файл `.local-credentials.txt`: има отделни данни за `student@example.test` и `staff@example.test`. Този файл и `.env` са изключени от Git. Не ги качвай в хранилището.
 
-## Save your free quota
+Първото Docker изграждане може да отнеме няколко минути. Проверка:
 
-Stop the codespace when you finish (**Code → Codespaces → … → Stop codespace**) and delete codespaces you no longer need.
+```bash
+docker compose ps
+docker compose logs --tail=40 app
+```
+
+Не изпълнявай `docker compose down -v`: това би изтрило новата база.
+
+## Съществуващ PostgreSQL / без Docker
+
+Задай променливите от `.env.example` с реалните си стойности. Не използвай примерните заместители като пароли. Създай отделни бази `lab_booking` и `lab_booking_test`, след което:
+
+```bash
+npm ci
+npm run db:migrate
+npm run db:seed
+npm start
+```
+
+`DATABASE_URL` трябва да сочи към базата за приложението. Тестовете заменят само името на базата с `lab_booking_test` и проверяват `current_database()` преди записите. Средата има предимство пред `.env`; ако в стария терминал има остарели exports, отвори чист терминал или ги коригирай.
+
+## Проверки
+
+```bash
+npm test
+npx playwright install --with-deps chromium
+npm run test:ui
+npm run coverage
+node scripts/check-contrast.js
+node mcp-server/check.mjs -- node mcp-server/server.js
+node checks/ex2.mjs
+```
+
+За Windows тестовете използват инсталиран Chrome. Друг път може да се зададе с `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. На Linux се използва Chromium от Playwright. Покритието включва сървъра, данните, миграционните скриптове, услугите, маршрутите, MCP и JavaScript от истинските браузърни тестове. Праговете са 100% за редове/разклонения/функции в `services/` и минимум 80% общо за редове и разклонения.
+
+Последна пълна локална проверка: **30/30 теста**, **87.97% редове**, **86.22% разклонения**, **100% service слой**. Подробности: `docs/evidence/verification.txt` и `READINESS.md`.
+
+## Какво има
+
+- Локален вход със salted scrypt; PostgreSQL сесии, CSRF, смяна на session ID при вход и обезсилване при изход.
+- Лаборатории, работни места и бъдещи едночасови резервации, интерпретирани в Europe/Sofia.
+- Конкурентни заявки са защитени с PostgreSQL UNIQUE ограничение.
+- Студентите отменят само собствени бъдещи резервации. Служителите създават лаборатории/работни места и виждат всички резервации.
+- Google authorization code, state, PKCE и проверен ID token. Изрично свързване със съществуващ акаунт.
+- Gemini препоръки с 10-секунден timeout и проверка на избраната лаборатория. Няма автоматично резервиране.
+- Четири MCP инструмента използват същите бизнес правила. Двата оригинални инструмента за лекции са запазени.
+- Responsive UI, клавиатурна навигация, четими грешки и документирани състояния.
+
+## Google и Gemini
+
+Google изисква `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PUBLIC_URL` и разрешен redirect URI **`PUBLIC_URL/auth/google/callback`** в Google Cloud. При Testing режим акаунтът трябва да е разрешен тестов потребител. За съществуващ локален акаунт първо влез с парола, после Account → Link Google account.
+
+Gemini изисква `GEMINI_API_KEY` и `GEMINI_MODEL` с достъпен за твоя акаунт модел. Няма измислен „потвърден“ модел: архивът не съдържаше ключ и реално извикване не е извършено. Без ключ приложението продължава да работи и показва предвиденото съобщение за недостъпни препоръки.
+
+След промяна на `.env` при Docker: `docker compose up -d --force-recreate app`.
+
+## MCP
+
+Влез като студент → Account → Create MCP token. Копирай токена в променлива `MCP_TOKEN` на процеса, който изпълнява `npm run --silent mcp`. Той изисква същия `DATABASE_URL`. Токенът е валиден до един час, но изходът от уеб акаунта го обезсилва веднага.
+
+Инструменти: `list_free_slots(workstationId,date)`, `my_bookings()`, `book_slot(workstationId,date,hour)`, `cancel_booking(bookingId)`. Подаден от клиента user ID никога не е доказателство за самоличност.
+
+## Публичен адрес и предаване
+
+Локалният адрес не изпълнява изискването за публичен HTTPS deployment. В Codespaces отвори порт 3000 и, ако правилата на акаунта позволяват, направи видимостта Public. Провери адреса от прозорец без вход в GitHub, след което впиши действителния адрес в `course.json`. Codespaces спира при неактивност, затова за постоянен адрес е нужен отделен хостинг.
+
+`Dockerfile` и `compose.yaml` са подготвени. Docker build и GitHub CI не са изпълнени на тази машина; локално приложението е тествано директно с Node и PostgreSQL. Виж `READINESS.md` за оставащите външни проверки и `DEFENSE.md` за подготовката за защита.

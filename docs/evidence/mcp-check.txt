@@ -1,0 +1,14 @@
+ok   initialize answered
+ok   notification gets no reply
+ok   tools/list returns your tools
+ok   find_lecture has an input schema
+ok   find_lecture has a real description
+ok   a second tool of your own
+ok   every tool has a real description
+ok   find_lecture returns lecture 5
+ok   a lecture that does not exist is a tool error
+ok   unknown tool is a protocol error (-32602)
+ok   unknown method is a protocol error (-32601)
+ok   nothing but protocol on stdout
+
+12/12 checks passed

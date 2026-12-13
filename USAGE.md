@@ -25,3 +25,10 @@ The baseline session includes the initial cancelled Auto attempt.
 Gemini 3.8 Flash reported zero tokens for that attempt.
 The main and utility rows in Gemini statistics are breakdowns,
 not additional usage.
+## 2026-12-13 direct implementation
+
+| Date | Tool | Input tokens | Cache reads | Output tokens | Credits (if no tokens) | List-price cost |
+|---|---|---|---|---|---|---|
+| 2026-12-13 | Codex desktop — recovery, implementation and local verification | N/A | N/A | N/A | N/A | N/A |
+
+Exact usage and billing measurements were not available to the agent. N/A does not mean zero. No real Gemini application call was made in this session; provider behavior was simulated in tests.

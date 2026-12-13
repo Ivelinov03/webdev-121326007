@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const service = require('../services/bookingService').createBookingService(require('../data/bookingData'));
+const {verify} = require('./csrf');
+router.get('/api/labs/:id/workstations', async (req,res) => res.json(await service.workstations(req.session.user,req.params.id)));
+router.get('/api/slots', async (req,res) => res.json(await service.slots(req.session.user,req.query.workstationId,req.query.date)));
+router.get('/api/bookings', async (req,res) => res.json(await service.mine(req.session.user)));
+router.post('/api/bookings', verify, async (req,res) => res.status(201).json(await service.book(req.session.user,req.body?.workstationId,req.body?.date,req.body?.hour)));
+router.delete('/api/bookings/:id', verify, async (req,res) => res.json(await service.cancel(req.session.user,req.params.id)));
+router.get('/api/staff/bookings', async (req,res) => res.json(await service.all(req.session.user)));
+router.post('/api/labs', verify, async (req,res) => res.status(201).json(await service.addLab(req.session.user,req.body)));
+router.post('/api/workstations', verify, async (req,res) => res.status(201).json(await service.addWorkstation(req.session.user,req.body)));
+module.exports = router;

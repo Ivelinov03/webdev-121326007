@@ -1,66 +1,49 @@
-# UI checklist
+# UI verification
 
-<!-- Exercise 4 hands this in. Tick an item only when you have checked it, and replace
-     the "how I checked" line with what you actually did. An unticked box is not a
-     failure: it is a gap you then write into READINESS.md. A ticked box you cannot
-     demonstrate at the defence is worse than an unticked one. -->
-
-"Modern" is not a style. It is a short list of things a user notices when they are
-missing: the screen tells you what is happening, you can get through it with a keyboard,
-the text is readable, and nothing jumps around while it loads.
-
-## Layout and typography
-
-- [ ] **One spacing scale and one type scale.** Sizes come from a small set of design tokens, not from numbers typed where they were needed.
-  - how I checked:
-- [ ] **Responsive at 380, 768 and 1280 pixels wide.** No horizontal scrollbar, no text running under another element.
-  - how I checked:
-- [ ] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
-  - how I checked:
-
-## The four states, on every screen
-
-A screen that only handles "it worked" is a screen that lies to the user on the day it matters.
-
-- [ ] **Loading.** Something tells the user the app is working, within about 100 ms.
-  - how I checked:
-- [ ] **Empty.** The screen says what this list is for and what to do next, instead of showing nothing.
-  - how I checked:
-- [ ] **Error.** A sentence a person can read. Never a raw JSON body, never a stack trace, never just "Error".
-  - how I checked:
-- [ ] **Success.** The user can see that what they did took effect, without reloading the page to find out.
-  - how I checked:
-
-## Keyboard and accessibility
-
-- [ ] **The main flow works with the keyboard alone.** Sign in, do the core action, sign out, without touching the mouse.
-  - how I checked:
-- [ ] **The focused element is visible.** A `:focus-visible` outline that is not switched off.
-  - how I checked:
-- [ ] **Text contrast is at least 4.5:1.** Name the tool you measured with.
-  - how I checked:
-- [ ] **Every input has a label** a screen reader reads, not just placeholder text.
-  - how I checked:
-- [ ] **The page has a correct `<title>` and `lang`.**
-  - how I checked:
-- [ ] **Touch targets are at least 44 pixels.**
-  - how I checked:
-
-## The model feature
-
-- [ ] **It shows that it is thinking.** A model call is slow and a free service may have been asleep; a frozen button is the worst possible answer.
-  - how I checked:
-- [ ] **It shows when it failed,** and the rest of the screen still works.
-  - how I checked:
-- [ ] **The user can tell the model's suggestion from a fact.** It is labelled as a suggestion, not presented as data the app knows.
-  - how I checked:
-
-## Decisions
-
-- [ ] **Dark mode, or a written decision not to have one.**
-  - what I decided and why:
+- [x] Shared color, spacing, typography and radius tokens.
+  - how I checked: `public/style.css` defines the common palette and spacing variables; forms/cards/navigation use the shared stylesheet.
+- [x] Responsive at 380, 768 and 1280 pixels.
+  - how I checked: browser assertions compare scrollWidth with innerWidth; screenshots were inspected at mobile and desktop widths.
+- [x] Space is reserved for loading lists.
+  - how I checked: minimum heights are set for card grids and recommendation panels. This reduces layout shifts; zero CLS is not claimed.
+- [x] Loading state.
+  - how I checked: delayed responses show Loading labs and Finding a lab, captured by browser tests.
+- [x] Empty state.
+  - how I checked: empty lab responses display a useful message; booking/slot lists have their own empty messages.
+- [x] Error state.
+  - how I checked: simulated 503 and real incorrect-password/provider-unavailable responses display readable text.
+- [x] Success state.
+  - how I checked: real bookings appear in My bookings; cancellation updates the list; staff creation confirms success.
+- [x] Main flow works using only the keyboard.
+  - how I checked: a dedicated Chromium test uses Tab, typing, arrow keys and Enter to sign in, select a future date, book and sign out. No click/focus shortcut is used in that test.
+- [x] Visible focus.
+  - how I checked: `:focus-visible` uses a contrasting three-pixel outline with offset.
+- [x] Text contrast at least 4.5:1 for the design palette.
+  - how I checked: `node scripts/check-contrast.js` implements WCAG relative luminance. Measured ratios: ink/paper 13.68, muted/paper 5.96, white/accent 6.41, accent/pale 5.52, error/white 7.35, welcome body 8.64. This is a palette check, not a full accessibility audit.
+- [x] Every input is labelled.
+  - how I checked: HTML labels target the corresponding IDs, including generated-token output, date and workstation controls.
+- [x] Real page titles and lang=en.
+  - how I checked: both views include title, lang and viewport metadata.
+- [x] Buttons have at least 44px height.
+  - how I checked: common button rule sets min-height:44px.
+- [x] Recommendation progress is visible.
+  - how I checked: delayed recommendation response screenshot and browser assertion.
+- [x] Recommendation failure keeps labs usable.
+  - how I checked: browser tests continue from missing-key fallback into a successful booking.
+- [x] Recommendation is distinguished from stored facts.
+  - how I checked: form says Suggest a lab and explains the provider transfer; output renders only the selected lab's database details.
+- [x] Light-only design is intentional.
+  - how I checked: chose a single tested high-contrast palette to reduce scope. Dark mode is not implemented.
 
 ## Evidence
 
-<!-- Screenshots of at least the four states of one screen, and of the model feature
-     thinking and failing. A link to them is enough; they do not have to be in the repo. -->
+![Mobile labs](evidence/labs-380.png)
+![Desktop labs](evidence/labs-1280.png)
+![Loading](evidence/state-loading.png)
+![Empty](evidence/state-empty.png)
+![Error](evidence/state-error.png)
+![Success](evidence/state-success.png)
+![Recommendation thinking](evidence/recommendation-thinking.png)
+![Recommendation unavailable](evidence/recommendation-fallback.png)
+
+The state screenshots include simulated failure/delay responses; they are not claims of a live Gemini call. Browser tests and local screenshots are dated 2026-12-13. Manual screen-reader testing and a full accessibility audit remain unperformed.

@@ -19,3 +19,7 @@ coverage/
 
 # editor and OS files
 .DS_Store
+.local-credentials.txt
+.nyc_output/
+test-results/
+playwright-report/

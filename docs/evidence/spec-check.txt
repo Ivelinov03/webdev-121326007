@@ -1,0 +1,37 @@
+Exercise 2 · spec and project setup
+
+ok   SPEC.md exists
+ok   Goals are written
+ok   Non-goals are written
+ok   Constraints are written
+ok   Acceptance criteria are written
+ok   no vague acceptance criterion
+ok   every acceptance criterion carries an id
+ok   no id is used twice
+ok   the project name replaces the placeholder
+ok   the spec vs result note is filled in
+ok   the project option is named
+ok   the model feature is specified
+ok   the model feature has a failure plan
+ok   at least three MCP tools are listed
+ok   every MCP tool has a real description
+ok   local sign-in is specified
+ok   a provider is specified
+ok   account linking is specified
+ok   the UI section is filled in
+ok   course.json says how to start your MCP server
+ok   package.json has an "mcp" script
+ok   .env.example lists what the app needs
+ok   the Google client is in .env.example
+ok   the model key is in .env.example
+ok   AGENTS.md exists
+ok   commands are filled in
+ok   conventions are written
+ok   the always-ask list is kept
+ok   the agent is told about the MCP server
+ok   AGENT_LOG.md has at least one entry
+ok   USAGE.md has at least one row
+ok   no secret is committed
+
+32/32 checks passed
+Structure is in place. Whether the work is any good is decided by your evidence and by the defence.

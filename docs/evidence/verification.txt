@@ -1,0 +1,92 @@
+npm notice run webdev-121326007@1.0.0 coverage
+npm notice run c8 --all --include="services/**" --include="routes/**" --include="data/**" --include="server.js" --include="public/app.js" --include="db/*.js" --include="mcp-server/server.js" --reporter=text --reporter=json-summary --reporter=html --check-coverage --lines=80 --branches=80 node --env-file-if-exists=.env --test --test-concurrency=1 tests/*.test.mjs tests/ui.browser.mjs && node scripts/check-coverage.js
+Migration already applied: 001_initial_schema.sql
+Migration already applied: 002_mcp_tokens.sql
+Migration already applied: 003_email_identity.sql
+All migrations completed successfully.
+Database seeded successfully.
+✔ AC-10: Unauthenticated visitor to /labs redirected to /login; /api/labs returns HTTP 401 with no lab data (245.7915ms)
+✔ Static file auth bypass prevention: /labs.html or /static/labs.html cannot expose the protected page (12.1444ms)
+✔ AC-12: Incorrect password displays Invalid email or password and grants no authenticated session (102.7276ms)
+✔ CSRF protection: missing or invalid CSRF tokens reject login/logout without changing authentication state (8.0951ms)
+✔ AC-11 & AC-21 & Session regeneration/logout: Valid login, session regeneration, lab listing, logout, and session invalidation (81.0323ms)
+✔ AC-13: Deleting a seeded lab directly from test database makes it disappear when lab list reloads (70.4474ms)
+✔ Unauthenticated getLabs calls fail before querying the data layer (1.9632ms)
+✔ Authentication validates malformed input, missing account, corrupt hashes and database failures (174.1305ms)
+Migration already applied: 001_initial_schema.sql
+Migration already applied: 002_mcp_tokens.sql
+Migration already applied: 003_email_identity.sql
+All migrations completed successfully.
+Database seeded successfully.
+✔ AC-1: available hours, Sofia time, invalid dates and past booking rejection (457.0061ms)
+✔ AC-2 AC-3 AC-4: concurrent booking is unique, visible and cancellable (94.678ms)
+✔ AC-5 AC-6: ownership and past cancellations preserve rows (18.7813ms)
+✔ AC-7 AC-8 AC-9: staff creation, role guards and private booking lists (171.7966ms)
+✔ AC-17 AC-18: explicit Google linking retains identity and rejects implicit/unverified linking (11.7748ms)
+✔ AC-19 AC-20 AC-22: MCP shares booking rules, rejects expired credentials and revokes on logout (442.032ms)
+✔ HTTP health, protected pages, Google failure flows and session cookie policy (100.6032ms)
+✔ AC-14: model-selected lab displays stored data and sends only permitted fields (3.3233ms)
+✔ AC-15 AC-16: timeout, failures, malformed and unknown model responses give deterministic fallback (17.511ms)
+✔ Gemini HTTP adapter validates failures and parses only structured output (41.3575ms)
+✔ Google state, PKCE, expiration and explicit link guard (1.7939ms)
+✔ Google ID token signature, audience, issuer and nonce are verified using mocked provider (135.9907ms)
+✔ Google account service rejects missing identity, unverified email and conflict errors (0.8095ms)
+✔ Booking service rejects invalid inputs before data writes and propagates infrastructure failures (31.6526ms)
+✔ AC-22: MCP rejects missing, expired and staff credentials before protected service access (0.5222ms)
+✔ MCP protocol supports notifications, unknown methods and both lecture tools (0.736ms)
+Migration already applied: 001_initial_schema.sql
+Migration already applied: 002_mcp_tokens.sql
+Migration already applied: 003_email_identity.sql
+All migrations completed successfully.
+Database seeded successfully.
+✔ Responsive UI 380px: sign-in, labs, booking, cancellation and logout (4533.8473ms)
+✔ Responsive UI 768px: sign-in, labs, booking, cancellation and logout (2139.9575ms)
+✔ Responsive UI 1280px: sign-in, labs, booking, cancellation and logout (2141.6444ms)
+✔ Staff UI: create lab and workstation, view bookings, role-specific controls (1172.9937ms)
+✔ UI states: loading, empty, error, success and recommendation progress/fallback (3201.179ms)
+✔ Keyboard-only core flow: sign in, choose workstation, book and sign out (1116.7692ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19935.9633
+------------------------|---------|----------|---------|---------|----------------------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                
+------------------------|---------|----------|---------|---------|----------------------------------
+All files               |   87.97 |    86.22 |   81.31 |   87.97 |                                  
+ lab-booking            |   91.17 |    59.09 |     100 |   91.17 |                                  
+  server.js             |   91.17 |    59.09 |     100 |   91.17 | 11-13,26-27,97-100               
+ lab-booking/data       |   94.26 |    82.14 |      95 |   94.26 |                                  
+  bookingData.js        |     100 |    95.65 |     100 |     100 | 19                               
+  db.js                 |   84.21 |    66.66 |     100 |   84.21 | 6-8                              
+  googleData.js         |     100 |    61.53 |     100 |     100 | 11-12,22                         
+  labsData.js           |   82.35 |      100 |      50 |   82.35 | 10-12                            
+  mcpData.js            |     100 |      100 |     100 |     100 |                                  
+  seedData.js           |   93.33 |    85.71 |     100 |   93.33 | 23-25                            
+  usersData.js          |     100 |       60 |     100 |     100 | 8,16                             
+ lab-booking/db         |   67.93 |       44 |     100 |   67.93 |                                  
+  migrate.js            |   64.44 |    46.15 |     100 |   64.44 | ...40-43,54-62,67-75,81-82,87-88 
+  seed.js               |   71.27 |    41.66 |     100 |   71.27 | ...27-30,36-37,71-79,85-86,91-92 
+ lab-booking/mcp-server |     100 |    93.18 |     100 |     100 |                                  
+  server.js             |     100 |    93.18 |     100 |     100 | 18,32,39                         
+ lab-booking/public     |   76.19 |    74.57 |   46.42 |   76.19 |                                  
+  app.js                |   76.19 |    74.57 |   46.42 |   76.19 | 18,33-50,57                      
+ lab-booking/routes     |   88.07 |    81.66 |      75 |   88.07 |                                  
+  authRoutes.js         |   83.95 |    73.91 |     100 |   83.95 | 14-15,24,46-49,55-56,61-62,74-75 
+  bookingRoutes.js      |     100 |      100 |     100 |     100 |                                  
+  csrf.js               |     100 |      100 |     100 |     100 |                                  
+  googleRoutes.js       |   83.33 |    66.66 |      50 |   83.33 | 20-24                            
+  labsRoutes.js         |     100 |      100 |     100 |     100 |                                  
+ lab-booking/services   |     100 |      100 |     100 |     100 |                                  
+  authService.js        |     100 |      100 |     100 |     100 |                                  
+  bookingService.js     |     100 |      100 |     100 |     100 |                                  
+  errors.js             |     100 |      100 |     100 |     100 |                                  
+  googleService.js      |     100 |      100 |     100 |     100 |                                  
+  labRecommendation.js  |     100 |      100 |     100 |     100 |                                  
+  labsService.js        |     100 |      100 |     100 |     100 |                                  
+  mcpService.js         |     100 |      100 |     100 |     100 |                                  
+------------------------|---------|----------|---------|---------|----------------------------------
+Service coverage gate: 100% lines, branches and functions.
