@@ -23,7 +23,7 @@ Remaining limitations:
 - The public URL depends on the Codespace remaining running.
 - Explicit linking of an existing local account to Google has
   automated coverage but has not been manually verified.
-- Real Gemini token usage and per-request cost are not recorded.
+- Real Gemini usage measured: 120 input tokens, 7 output tokens, 0 cached/thinking tokens. Estimated standard paid cost: $0.0000535. Evidence: docs/evidence/model-usage.json; this is not a billing receipt.
 - Course peer review and its required Git evidence remain separate.
 
 These observations update the earlier local-only verification

@@ -72,3 +72,19 @@ Six tools: two original lecture tools plus four booking tools. A project call is
 4. Exercise 5 peer review, partner findings/replies and genuine test-before-fix Git history cannot be manufactured from this archive. There is no `.git` history in the supplied archive.
 5. The app has no distributed rate limiter, password-reset flow or operational monitoring. Those are limitations, not implemented features. scrypt is synchronous and can block the Node event loop under high login load.
 6. Authentication sessions store a user snapshot, refreshed from the database on HTTP requests; Google linking repeats checks inside a transaction in the data layer. This is a deliberate atomicity measure but an imperfect separation of all account rules from data access.
+
+## Updated live evidence — 2026-12-14
+
+Public HTTPS access, local and Google sign-in, persistent bookings,
+and a real Gemini recommendation were verified by the project owner.
+GitHub CI and the Docker-backed Codespaces application ran successfully.
+These observations supersede the earlier local-only verification status.
+
+Verified model: gemini-3.5-flash-lite.
+Measured request: 120 input tokens, 7 output tokens, no cached or
+thinking tokens. Estimated standard paid cost: $0.0000535.
+This is a list-price estimate, not actual billing.
+Evidence: docs/LIVE-VERIFICATION.md and docs/evidence/model-usage.json.
+
+Explicit local-account linking to Google remains manually unverified.
+The public address still depends on the Codespace being running.
