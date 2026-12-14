@@ -1,0 +1,31 @@
+# Live verification — 2026-12-14
+
+Public URL:
+https://sturdy-space-cod-g466p6rpgv4rfwqjr-3000.app.github.dev
+
+Verified manually by the project owner:
+- Public access in an incognito browser.
+- GET /health returns {"status":"ok"}.
+- Local student and staff sign-in.
+- Creating and cancelling a booking.
+- Staff Management screen is available.
+- Real Gemini recommendation using gemini-3.5-flash-lite:
+  "I need GPUs and robotic arms for a computer vision project."
+  returned AI & Robotics Lab.
+- Real Google sign-in displays the user's Google email.
+- After logout and another Google sign-in, the booking remains
+  attached to the same account and can be cancelled.
+
+GitHub Actions passed for implementation commit 8a79755:
+test, coverage, mcp, spec.
+
+Remaining limitations:
+- The public URL depends on the Codespace remaining running.
+- Explicit linking of an existing local account to Google has
+  automated coverage but has not been manually verified.
+- Real Gemini token usage and per-request cost are not recorded.
+- Course peer review and its required Git evidence remain separate.
+
+These observations update the earlier local-only verification
+status in README.md, SPEC.md and READINESS.md.
+No credentials are included in this report.
