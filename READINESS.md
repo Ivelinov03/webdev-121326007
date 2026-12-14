@@ -86,5 +86,5 @@ thinking tokens. Estimated standard paid cost: $0.0000535.
 This is a list-price estimate, not actual billing.
 Evidence: docs/LIVE-VERIFICATION.md and docs/evidence/model-usage.json.
 
-Explicit local-account linking to Google remains manually unverified.
+Explicit local-account linking to Google is now manually verified. The account retained ID 9 and its student role; both login methods work and three bookings persisted after logout and Google sign-in. See docs/LIVE-VERIFICATION.md.
 The public address still depends on the Codespace being running.

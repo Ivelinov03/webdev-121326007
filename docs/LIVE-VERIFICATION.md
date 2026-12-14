@@ -21,8 +21,7 @@ test, coverage, mcp, spec.
 
 Remaining limitations:
 - The public URL depends on the Codespace remaining running.
-- Explicit linking of an existing local account to Google has
-  automated coverage but has not been manually verified.
+- Explicit local-to-Google account linking was manually verified: unlinked Google sign-in requested local authentication; linking then succeeded. The account retained ID 9 and the student role, both login methods are enabled, and three bookings persisted after logout and Google sign-in.
 - Real Gemini usage measured: 120 input tokens, 7 output tokens, 0 cached/thinking tokens. Estimated standard paid cost: $0.0000535. Evidence: docs/evidence/model-usage.json; this is not a billing receipt.
 - Course peer review and its required Git evidence remain separate.
 
