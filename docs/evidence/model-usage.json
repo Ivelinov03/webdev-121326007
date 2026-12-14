@@ -1,0 +1,11 @@
+{
+  "measuredAt": "2026-12-14T00:47:58.527Z",
+  "model": "gemini-3.5-flash-lite",
+  "inputTokens": 120,
+  "cachedInputTokens": 0,
+  "outputTokens": 7,
+  "thinkingTokens": 0,
+  "estimatedStandardPaidUSD": 0.0000535,
+  "pricingSource": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite",
+  "note": "Measured real recommendation. List-price estimate, not actual billing. Free-tier usage may be free."
+}
