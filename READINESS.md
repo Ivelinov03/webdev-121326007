@@ -54,7 +54,7 @@ MCP tokens are random, hashed at rest, expire after one hour and reference the c
 
 ## Model feature
 
-The provider receives only the submitted description plus lab ID, name and equipment. Account details and booking history do not leave the application. The UI discloses the transfer before submission. The application validates the returned ID and displays stored details. Recommendations never create bookings.
+The application sends only the submitted task description and the lab IDs, names and equipment to the third-party Gemini provider. Account details and booking history do not leave the application. The UI discloses the transfer before submission. The application validates the returned ID and displays stored details. Recommendations never create bookings.
 
 Missing key/model, malformed output, unknown ID, timeout, provider down/429 all yield the specified fallback. How I checked: injected clients and mocked HTTP responses, including a real timer timeout. No actual provider call was made and no model identifier has been verified against a real account. Per-call cost is therefore unmeasured; token usage and the selected model's current input/output prices must be recorded after a real call. Do not reuse the earlier Gemini CLI usage price as the application's measured cost.
 
